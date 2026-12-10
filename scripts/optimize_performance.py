@@ -27,7 +27,7 @@ def optimize_for_revenue():
     try:
         import time
         start = time.time()
-        response = requests.get("http://localhost:8083/health", timeout=2)
+        response = requests.get("http://localhost:5050/health", timeout=2)
         api_response_time = (time.time() - start) * 1000  # ms
         
         if response.status_code == 200:
@@ -106,7 +106,7 @@ def optimize_for_revenue():
     print("   Generate $470 quickly: python scripts/revenue_rocket.py (choose 2)")
     print("   Continuous $28k/day: python scripts/revenue_rocket.py (choose 3)")
     print("   Mobile control: python scripts/mobile_control.py")
-    print("   System monitor: watch -n 1 'curl http://localhost:8083/revenue'")
+    print("   System monitor: watch -n 1 'curl http://localhost:5050/revenue'")
 
 if __name__ == "__main__":
     optimize_for_revenue()

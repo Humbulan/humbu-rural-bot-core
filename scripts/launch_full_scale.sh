@@ -33,7 +33,7 @@ print_error() {
 
 # Step 1: System Check
 print_status "Step 1: System Health Check..."
-if curl -s http://localhost:8083/health > /dev/null; then
+if curl -s http://localhost:5050/health > /dev/null; then
     print_success "API is online"
 else
     print_warning "API not running. Starting it..."
@@ -43,7 +43,7 @@ fi
 
 # Step 2: Check current revenue
 print_status "Step 2: Checking current revenue..."
-REVENUE_DATA=$(curl -s http://localhost:8083/revenue)
+REVENUE_DATA=$(curl -s http://localhost:5050/revenue)
 CURRENT_REV=$(echo $REVENUE_DATA | grep -o '"current_revenue":[0-9]*\.\?[0-9]*' | cut -d: -f2)
 TODAY_TX=$(echo $REVENUE_DATA | grep -o '"transactions_today":[0-9]*' | cut -d: -f2)
 
@@ -96,7 +96,7 @@ case $MODE in
         print_success "Revenue Rocket launched with PID: $ROCKET_PID"
         echo ""
         echo "📊 MONITORING COMMANDS:"
-        echo "   Revenue: curl http://localhost:8083/revenue"
+        echo "   Revenue: curl http://localhost:5050/revenue"
         echo "   Logs: tail -f data/logs/rocket_launch.log"
         echo "   Stop: kill $ROCKET_PID"
         echo ""
@@ -104,7 +104,7 @@ case $MODE in
         # Start monitoring loop
         while kill -0 $ROCKET_PID 2>/dev/null; do
             sleep 30
-            CURRENT=$(curl -s http://localhost:8083/revenue | grep -o '"current_revenue":[0-9]*\.\?[0-9]*' | cut -d: -f2)
+            CURRENT=$(curl -s http://localhost:5050/revenue | grep -o '"current_revenue":[0-9]*\.\?[0-9]*' | cut -d: -f2)
             PERCENT=$(echo "scale=2; $CURRENT / $TARGET * 100" | bc)
             echo -e "${BLUE}[Progress]${NC} \$$CURRENT / \$$TARGET (${PERCENT}%)"
             
@@ -129,7 +129,7 @@ case $MODE in
             python scripts/revenue_rocket.py 1 $BATCH_SIZE > /dev/null 2>&1
             
             # Update progress
-            CURRENT=$(curl -s http://localhost:8083/revenue | grep -o '"current_revenue":[0-9]*\.\?[0-9]*' | cut -d: -f2)
+            CURRENT=$(curl -s http://localhost:5050/revenue | grep -o '"current_revenue":[0-9]*\.\?[0-9]*' | cut -d: -f2)
             PERCENT=$(echo "scale=2; $CURRENT / $TARGET * 100" | bc)
             echo -e "${BLUE}[Progress]${NC} \$$CURRENT / \$$TARGET (${PERCENT}%)"
         done
@@ -160,7 +160,7 @@ esac
 
 # Final status
 print_status "Final System Status:"
-curl -s http://localhost:8083/revenue | python3 -c "
+curl -s http://localhost:5050/revenue | python3 -c "
 import sys, json
 data = json.load(sys.stdin)
 current = data.get('current_revenue', 0)
@@ -172,4 +172,4 @@ print(f'🎯 Target Status: {\"✅ ACHIEVED\" if current >= target else \"🚀 I
 "
 
 print_success "🚀 Humbu Revenue System active and generating!"
-echo "Monitor at: http://localhost:8083/"
+echo "Monitor at: http://localhost:5050/"

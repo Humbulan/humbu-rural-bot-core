@@ -97,7 +97,7 @@ def optimize_for_termux():
             "start_system": "./start_humbu_system.sh",
             "mobile_control": "python scripts/mobile_control.py",
             "revenue_rocket": "python scripts/revenue_rocket.py",
-            "check_status": "curl http://localhost:8083/",
+            "check_status": "curl http://localhost:5050/",
             "view_logs": "tail -20 data/logs/watchdog.log"
         }
     }
@@ -130,7 +130,7 @@ def test_api_speed():
     """Test API response time"""
     try:
         start = time.time()
-        response = requests.get("http://localhost:8083/health", timeout=5)
+        response = requests.get("http://localhost:5050/health", timeout=5)
         response_time = (time.time() - start) * 1000  # ms
         
         if response.status_code == 200:
@@ -148,7 +148,7 @@ def quick_optimization_check():
     print("🔍 Quick System Check...")
     
     checks = [
-        ("API Online", lambda: requests.get("http://localhost:8083/", timeout=2).status_code == 200),
+        ("API Online", lambda: requests.get("http://localhost:5050/", timeout=2).status_code == 200),
         ("Revenue Tracking", lambda: os.path.exists("data/revenue_database.json")),
         ("Logs Directory", lambda: os.path.exists("data/logs/")),
         ("Mobile Control", lambda: os.path.exists("scripts/mobile_control.py")),

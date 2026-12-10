@@ -2,7 +2,7 @@
 # Humbu AI - Revenue Protection Watchdog
 # Monitoring the $147,575/month Government SaaS
 
-API_URL="http://localhost:8083/health"
+API_URL="http://localhost:5050/health"
 LOG_FILE="data/logs/watchdog.log"
 ERROR_LOG="data/logs/errors.log"
 REVENUE_LOG="data/logs/revenue_tracking.log"
@@ -22,7 +22,7 @@ while true; do
     
     if [ $HTTP_CODE -eq 200 ]; then
         # API is healthy, check revenue
-        REVENUE_DATA=$(curl -s http://localhost:8083/revenue)
+        REVENUE_DATA=$(curl -s http://localhost:5050/revenue)
         CURRENT_REV=$(echo $REVENUE_DATA | grep -o '"current_revenue":[0-9]*\.\?[0-9]*' | cut -d: -f2)
         
         echo "$TIMESTAMP: ✅ API Online | Revenue: \$${CURRENT_REV}" >> $LOG_FILE
@@ -72,7 +72,7 @@ while true; do
     
     # Check hardware connection every 5 minutes
     if [ $(date +%M | sed 's/^0//') -ne 0 ] && [ $(($(date +%M | sed 's/^0//') % 5)) -eq 0 ]; then
-        HARDWARE_CHECK=$(curl -s http://localhost:8083/api/v1/hardware/read)
+        HARDWARE_CHECK=$(curl -s http://localhost:5050/api/v1/hardware/read)
         if echo $HARDWARE_CHECK | grep -q "error"; then
             echo "$TIMESTAMP: ⚠️  Hardware connection issue detected" >> $LOG_FILE
         else

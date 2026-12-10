@@ -11,7 +11,7 @@ if pgrep -f "government_saas.py" > /dev/null; then
 fi
 
 # Start the Government SaaS API
-echo "Starting Government SaaS API (Port 8083)..."
+echo "Starting Government SaaS API (Port 5050)..."
 cd "$(dirname "$0")"
 nohup python api/government_saas.py > data/logs/api.log 2>&1 &
 API_PID=$!
@@ -21,10 +21,10 @@ echo "API started with PID: $API_PID"
 sleep 3
 
 # Check if API is running
-if curl -s http://localhost:8083/health > /dev/null; then
-    echo "✅ Government SaaS API is LIVE on port 8083"
-    echo "🌐 Access dashboard: http://localhost:8083"
-    echo "💰 Revenue tracking: http://localhost:8083/revenue"
+if curl -s http://localhost:5050/health > /dev/null; then
+    echo "✅ Government SaaS API is LIVE on port 5050"
+    echo "🌐 Access dashboard: http://localhost:5050"
+    echo "💰 Revenue tracking: http://localhost:5050/revenue"
 else
     echo "❌ API failed to start. Check data/logs/api.log"
     exit 1
@@ -44,13 +44,13 @@ echo "HUMBU RURAL BOT SYSTEM STATUS"
 echo "========================================"
 echo "💰 Monthly Target: $147,575"
 echo "🌱 Mode: Simulation (Ready for hardware)"
-echo "📡 API: http://localhost:8083"
+echo "📡 API: http://localhost:5050"
 echo "🔧 Hardware: Simulated - Connect real devices via USB"
 echo "📊 Logs: data/logs/"
 echo ""
 echo "To test the system:"
-echo "curl http://localhost:8083/"
-echo "curl http://localhost:8083/revenue"
+echo "curl http://localhost:5050/"
+echo "curl http://localhost:5050/revenue"
 echo ""
 echo "Press Ctrl+C to stop (API continues in background)"
 echo "Use: pkill -f 'government_saas.py' to stop completely"

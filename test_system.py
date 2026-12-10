@@ -7,7 +7,7 @@ import requests
 import time
 import sys
 
-API_BASE = "http://localhost:8083"
+API_BASE = "http://localhost:5050"
 
 def test_api_connection():
     print("🔗 Testing API connection...")
@@ -139,7 +139,7 @@ def run_full_test():
     print("\n🚀 Quick Start Commands:")
     print("   ./scripts/mobile_control.py  # Mobile interface")
     print("   python scripts/revenue_booster.py  # Auto-revenue")
-    print("   curl http://localhost:8083/  # Check API")
+    print("   curl http://localhost:5050/  # Check API")
     print("="*60)
     
     return failed == 0

@@ -11,7 +11,7 @@ from datetime import datetime
 import json
 import sys
 
-API_BASE = "http://localhost:8083"
+API_BASE = "http://localhost:5050"
 API_KEY = "GOV-AGRIC-SAAS-2024"  # Default government API key
 
 # Revenue rates per transaction (USD)

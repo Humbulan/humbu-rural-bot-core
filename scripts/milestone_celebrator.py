@@ -10,7 +10,7 @@ import os
 import json
 from datetime import datetime
 
-API_BASE = "http://localhost:8083"
+API_BASE = "http://localhost:5050"
 TARGET = 147575.0
 
 # Milestones to celebrate (in dollars)

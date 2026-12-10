@@ -44,7 +44,7 @@ Hardware Fallback: Active (Simulated rural environment)
 4. INFRASTRUCTURE NOTES
 ------------------------------------------------------------
 Encryption: AES-256 Metadata Encapsulation
-Gateway: Port 8083 (Government Cloud Ready)
+Gateway: Port 5050 (Government Cloud Ready)
 Protocol: Humbu-Rural-SaaS-v2.0
 
 CONCLUSION: 

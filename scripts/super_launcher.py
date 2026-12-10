@@ -11,7 +11,7 @@ import sys
 import os
 from datetime import datetime
 
-API_BASE = "http://localhost:8083"
+API_BASE = "http://localhost:5050"
 TARGET_REVENUE = 147575.0
 
 def get_current_revenue():

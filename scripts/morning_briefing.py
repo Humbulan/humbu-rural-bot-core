@@ -3,7 +3,7 @@ import requests
 import time
 from datetime import datetime
 
-API_BASE = "http://localhost:8083"
+API_BASE = "http://localhost:5050"
 
 def get_briefing():
     try:

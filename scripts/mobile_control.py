@@ -11,7 +11,7 @@ import requests
 from datetime import datetime
 import time
 
-API_BASE = "http://localhost:8083"
+API_BASE = "http://localhost:5050"
 
 class MobileController:
     def __init__(self):
