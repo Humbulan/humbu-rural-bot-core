@@ -1,5 +1,5 @@
 """
-Humbu Government SaaS API - Port 8083
+Humbu Government SaaS API - Port 5050
 Generates $147,575/month from rural data processing
 """
 
@@ -14,6 +14,8 @@ import threading
 # Import hardware interface
 import sys
 import os
+
+DEFAULT_PORT = int(os.environ.get("PORT", 5050))
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 
 from hardware.serial_interface import robot_interface
@@ -50,21 +52,23 @@ class RevenueTracker:
 
 revenue_tracker = RevenueTracker()
 
-# Government client database
+# Client API keys load from environment variables with dev fallbacks.
+# Contract values are simulation parameters, not signed agreements.
+# See MILESTONES.md for shipped-artifact status.
 GOVERNMENT_CLIENTS = {
     "Apex": {
-        "api_key": "APEX-2024-GOV-SAAS",
-        "monthly_contract": 75000,
+        "api_key": os.environ.get("APEX_API_KEY", "APEX-2024-GOV-SAAS"),
+        "monthly_contract": 75000,  # simulator input
         "services": ["delivery_tracking", "soil_analysis"]
     },
     "LEDA": {
-        "api_key": "LEDA-RURAL-DEV",
-        "monthly_contract": 50000,
+        "api_key": os.environ.get("LEDA_API_KEY", "LEDA-RURAL-DEV"),
+        "monthly_contract": 50000,  # simulator input
         "services": ["livestock_monitoring", "gps_tracking"]
     },
     "Government_Agriculture": {
-        "api_key": "GOV-AGRIC-SAAS-2024",
-        "monthly_contract": 22575,
+        "api_key": os.environ.get("GOVERNMENT_API_KEY", "GOV-AGRIC-SAAS-2024"),
+        "monthly_contract": 22575,  # simulator input
         "services": ["all_data_aggregation", "subsidy_processing"]
     }
 }
@@ -74,13 +78,14 @@ def home():
     """Main API endpoint - Shows revenue status"""
     status = {
         "service": "Humbu Government SaaS API",
-        "port": 8083,
+        "port": DEFAULT_PORT,
         "status": "active",
-        "monthly_revenue_target": f"${revenue_tracker.monthly_target:,.2f}",
-        "current_month_revenue": f"${revenue_tracker.current_month_revenue:,.2f}",
+        "mode": "simulation",
+        "monthly_revenue_target_simulated": f"${revenue_tracker.monthly_target:,.2f}",
+        "current_month_revenue_simulated": f"${revenue_tracker.current_month_revenue:,.2f}",
         "revenue_percentage": f"{(revenue_tracker.current_month_revenue / revenue_tracker.monthly_target) * 100:.1f}%",
         "transactions_today": revenue_tracker.transactions_today,
-        "clients": list(GOVERNMENT_CLIENTS.keys()),
+        "active_api_clients": len(GOVERNMENT_CLIENTS),  # count only, not names
         "documentation": "/docs",
         "health_check": "/health",
         "revenue_endpoint": "/revenue"
@@ -101,10 +106,11 @@ def health_check():
 def get_revenue():
     """Get detailed revenue information"""
     return jsonify({
-        "monthly_target": revenue_tracker.monthly_target,
-        "current_revenue": revenue_tracker.current_month_revenue,
-        "remaining_target": revenue_tracker.monthly_target - revenue_tracker.current_month_revenue,
-        "daily_average_needed": (revenue_tracker.monthly_target - revenue_tracker.current_month_revenue) / 30,
+        "mode": "simulation",
+        "monthly_target_simulated": revenue_tracker.monthly_target,
+        "current_revenue_simulated": revenue_tracker.current_month_revenue,
+        "remaining_target_simulated": revenue_tracker.monthly_target - revenue_tracker.current_month_revenue,
+        "daily_average_needed_simulated": (revenue_tracker.monthly_target - revenue_tracker.current_month_revenue) / 30,
         "transactions_today": revenue_tracker.transactions_today,
         "recent_transactions": revenue_tracker.transaction_log[-10:] if revenue_tracker.transaction_log else []
     })
@@ -126,11 +132,12 @@ def process_rural_data():
     data_type = data.get('type', 'unknown')
     source = data.get('source', 'unknown')
     
-    # Revenue per data type (USD)
+    # Simulated revenue per data type. Arbitrary amounts for demo purposes.
+    # Production would load a real pricing schedule from config or DB.
     revenue_map = {
         'soil_moisture': 0.15,
         'gps_tracking': 0.25,
-        'delivery_status': 0.47,  # Highest value - Government delivery tracking
+        'delivery_status': 0.47,
         'livestock_health': 0.32,
         'weather_data': 0.18,
         'crop_health': 0.28
@@ -156,7 +163,7 @@ def process_rural_data():
     
     return jsonify({
         "status": "success",
-        "message": "Data processed for government submission",
+        "message": "Data processed successfully (simulation mode)",
         "government_reference": processed_data["government_id"],
         "revenue_generated": revenue_amount,
         "transaction_id": len(revenue_tracker.transaction_log),
@@ -214,29 +221,24 @@ def documentation():
     docs = {
         "api_name": "Humbu Government Rural SaaS",
         "version": "1.0.0",
-        "revenue_model": "$147,575/month",
+        "purpose": "Rural service data processing, hardware telemetry, health monitoring",
         "endpoints": {
             "/": "API Status",
             "/health": "Health Check",
-            "/revenue": "Revenue Tracking",
+            "/revenue": "Revenue tracking (simulation mode)",
             "/api/v1/process_rural_data": "Process Rural Data (POST)",
             "/api/v1/hardware/read": "Read Hardware Data (GET)",
             "/api/v1/hardware/command": "Send Hardware Command (POST)"
         },
         "authentication": "X-API-Key header required",
-        "clients": [
-            {"name": "Apex", "contract": "$75,000/month"},
-            {"name": "LEDA", "contract": "$50,000/month"},
-            {"name": "Government Agriculture", "contract": "$22,575/month"}
-        ],
         "hardware_support": "Serial interface for rural robots"
     }
     return jsonify(docs)
 
 def run_api():
     """Run the Flask API"""
-    logger.info("🚀 Starting Humbu Government SaaS API on port 8083")
-    logger.info(f"💰 Monthly Target: ${revenue_tracker.monthly_target:,.2f}")
+    logger.info("🚀 Starting Humbu Government SaaS API on port 5050")
+    logger.info(f"💰 Simulated monthly target: ${revenue_tracker.monthly_target:,.2f}")
     logger.info("📡 Ready to process rural data into government revenue...")
     
     # Try to connect to hardware
@@ -245,7 +247,7 @@ def run_api():
     else:
         logger.warning("⚠️  Hardware not connected - running in simulation mode")
     
-    app.run(host='0.0.0.0', port=8083, debug=False)
+    app.run(host='0.0.0.0', port=DEFAULT_PORT, debug=False)
 
 if __name__ == '__main__':
     run_api()
