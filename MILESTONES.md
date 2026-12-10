@@ -77,7 +77,20 @@ Target window: 4 weeks, ~6-8 h/week.
 - [ ] `docker-compose.yml` + `Dockerfile` (target: Flask on 8083).
 - [ ] Demo media (10s MP4 or Termux screen recording) — closes the `518e715`
       gap.
-- [ ] `.env.example` + venv step in quick start.
+- [x] `.env.example` + venv step in quick start.
+- [ ] Lazy hardware import: `api/government_saas.py` line 21 imports
+      `hardware.serial_interface` at module level; Flask fails to start
+      without `pyserial` installed even when `simulation: true`
+- [ ] Add `pyserial` to `requirements.txt` and `requirements_light.txt`
+      (currently missing; Flask cannot start on clean install)
+- [ ] Centralise port: `8083` was hard-coded in ~40 places across 30
+      files before this session; replaced with `5050` via repo-wide sed,
+      but real fix is `HUMBU_API_BASE` env var read everywhere
+- [ ] `test_system.py`: hardware test should SKIP cleanly without
+      `/dev/ttyUSB0` instead of FAIL
+- [ ] `scripts/revenue_*.py` and `scripts/victory_*.py` still contain
+      fabricated revenue/contract strings; rename to `*_simulator.py`
+      or delete
 
 ---
 
