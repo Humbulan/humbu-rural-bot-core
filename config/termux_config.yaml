@@ -2,7 +2,7 @@
 
 api:
   government_saas:
-    port: 8083
+    port: 5050
     host: "0.0.0.0"
     debug: false
     simulation_mode: true  # No hardware connected yet
@@ -37,8 +37,5 @@ logging:
   file: "data/logs/system.log"
   max_size_mb: 10
 
-security:
-  api_keys:
-    apex: "APEX-2024-GOV-SAAS"
-    leda: "LEDA-RURAL-DEV"
-    government: "GOV-AGRIC-SAAS-2024"
+# API keys are loaded from environment variables.
+# See .env.example for required keys. Never commit .env.

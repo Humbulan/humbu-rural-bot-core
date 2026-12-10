@@ -1,39 +1,40 @@
-# Humbu Rural Bot Core Configuration
-# Verified Revenue: $147,575/month Government SaaS
+# Runtime configuration for humbu-rural-bot-core.
+# Revenue values below are simulator parameters, not realized income.
+# See MILESTONES.md for shipped-artifact status.
 
 api:
   government_saas:
-    port: 8083
-    revenue_per_transaction: 0.47
-    daily_target_transactions: 10466
-    clients:
-      - Apex
-      - LEDA
-      - Government Agriculture Dept
-  
-  voice_api:
-    port: 8084
-    wake_word: "Humbu AI"
-  
+    port: 5050
+    revenue_per_transaction: 0.47      # simulator input
+    daily_target_transactions: 10466   # simulator input
+
+prospective_clients:                   # outreach targets, not signed contracts
+  - Apex
+  - LEDA
+  - Government Agriculture Dept
+
+voice_api:
+  port: 8123                           # reserved, not yet implemented
+  wake_word: "Humbu AI"
+
 hardware:
   serial:
     baud_rate: 9600
     timeout: 2
     default_port: /dev/ttyUSB0
-  
   sensors:
     soil_moisture:
       enabled: true
-      update_interval: 300  # seconds
+      update_interval: 300
     gps_tracking:
       enabled: true
       update_interval: 60
     livestock_monitor:
       enabled: true
-  
+
 revenue:
-  target_monthly: 147575
-  currency: USD
+  target_monthly: 147575               # simulator input - not realized revenue
+  currency: ZAR
   payment_cycles:
     - Apex: "1st of month"
     - LEDA: "15th of month"
@@ -41,5 +42,5 @@ revenue:
 
 logging:
   level: INFO
-  watchdog_interval: 300  # 5 minutes
+  watchdog_interval: 300
   revenue_log: data/logs/revenue_tracking.log
