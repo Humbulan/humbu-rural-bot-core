@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environments
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Termux / editor
+.DS_Store
+*.swp
+*~
+
+# Application data — sample data only
+data/logs/
+data/transactions.csv
+data/revenue_database.json
+data/milestones_history.json
+
+# Local scratch
+humbu_audit/
